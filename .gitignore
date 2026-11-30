@@ -1,2 +1,26 @@
-/dist
-/node_modules
+# Dependencias y salida generada
+/node_modules/
+/dist/
+/.astro/
+
+# Variables de entorno locales (se pueden versionar plantillas)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Registros y cachés
+*.log
+.npm/
+.pnpm-store/
+*.tsbuildinfo
+
+# Archivos locales de editores y sistemas operativos
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
