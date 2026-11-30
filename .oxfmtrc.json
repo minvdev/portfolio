@@ -1,0 +1,4 @@
+{
+  "astro": true,
+  "ignorePatterns": ["node_modules", ".astro", "dist"]
+}
