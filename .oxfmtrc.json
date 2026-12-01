@@ -1,4 +1,7 @@
 {
   "astro": true,
-  "ignorePatterns": ["node_modules", ".astro", "dist"]
+  "ignorePatterns": ["node_modules", ".astro", "dist"],
+  "sortTailwindcss": {
+    "stylesheet": "./src/global.css"
+  }
 }
