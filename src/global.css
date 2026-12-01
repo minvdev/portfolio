@@ -1,1 +1,28 @@
 @import "tailwindcss";
+
+@theme inline {
+  /* Backgrounds */
+  --color-background: var(--color-zinc-50);
+  --color-surface-1: var(--color-orange-50);
+  --color-surface-2: var(--color-zinc-100);
+  --color-card: var(--color-white);
+
+  /* Text and brand */
+  --color-ink: var(--color-zinc-900);
+  --color-ink-muted: var(--color-zinc-700);
+  --color-brand: var(--color-orange-500);
+  --color-on-brand: var(--color-zinc-950);
+
+  /* Borders and shadows */
+  --color-border: var(--color-zinc-950);
+  --border-width-base: 2px;
+  --color-shadow: var(--color-zinc-950);
+  --color-shadow-inverse: var(--color-white);
+  --shadow-base-sm: 2px 2px 0 0 var(--color-shadow);
+  --shadow-base-md: 4px 4px 0 0 var(--color-shadow);
+  --shadow-base-lg: 8px 8px 0 0 var(--color-shadow);
+
+  /* Base color */
+  --color-black: var(--color-zinc-950);
+  /* White is not included as we use the 'white' color of tailwind that is #fff */
+}
