@@ -6,7 +6,7 @@
 - La toma de decisiones está siempre orquestada por el usuario: ante un dilema o varias alternativas razonables, presenta las opciones con sus ventajas e inconvenientes y consulta antes de decidir. Consulta también antes de extraer o diseñar componentes reutilizables.
 - Excepción para el agente de commits: cuando se le solicite crear commits, puede decidir autónomamente la agrupación de cambios claramente relacionados y redactar sus mensajes. Ante dudas sobre el alcance o el trabajo de otras personas, debe consultar.
 - Haz preguntas siempre que sea necesario para aclarar requisitos, alcance o decisiones; no asumas una respuesta cuando afecte al resultado.
-- Comunícate con el usuario y redacta la documentación en español. Usa inglés para los nombres de archivos, variables, funciones y demás identificadores de código.
+- Comunícate con el usuario y redacta la documentación en español. Usa inglés para los nombres de archivos, variables, funciones, demás identificadores y comentarios de código.
 - Si falta información personal o sobre los proyectos, pregunta al usuario; no inventes datos ni contenido definitivo.
 - Al finalizar cambios, ofrece un resumen claro de lo implementado e incluye un apartado breve con las ampliaciones de módulos, funciones u otros elementos relevantes.
 
