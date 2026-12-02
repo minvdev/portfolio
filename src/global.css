@@ -63,3 +63,15 @@
   --color-black: var(--color-zinc-950);
   /* White is not included as we use the 'white' color of tailwind that is #fff */
 }
+
+.page-content {
+  @apply mx-auto max-w-7xl px-4;
+}
+
+.section-title {
+  @apply text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl;
+}
+
+.body-text {
+  @apply text-lg leading-relaxed text-ink-muted;
+}
