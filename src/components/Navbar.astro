@@ -1,5 +1,6 @@
 ---
-const selfLink = "https://minvdev.github.io/portfolio";
+import BrandLink from "@/components/atoms/BrandLink.astro";
+
 const links = [
   { label: "Proyectos", href: "#projects" },
   { label: "Sobre mí", href: "#about" },
@@ -10,10 +11,7 @@ const links = [
 
 <header class="sticky top-0 z-50 w-full border-b-base border-border bg-background">
   <div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-4">
-    <a href={selfLink} class="text-lg font-bold">
-      minvdev{" / "}
-      <span class="underline decoration-brand decoration-2 underline-offset-4">portfolio</span>
-    </a>
+    <BrandLink />
 
     <button
       class="size-10 cursor-pointer rounded-md border-base border-border bg-card p-1.5 shadow-base-sm min-lg:hidden"
