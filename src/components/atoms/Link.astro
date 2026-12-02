@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface Props extends HTMLAttributes<"a"> {}
+
+const { ...attrs } = Astro.props;
+---
+
+<a
+  class="text-md font-bold text-ink underline decoration-brand decoration-3 underline-offset-4 hover:decoration-4"
+  {...attrs}
+>
+  <slot />
+</a>

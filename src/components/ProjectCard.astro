@@ -1,0 +1,84 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Link from "./atoms/Link.astro";
+
+export interface Props {
+  label: string;
+  title: string;
+  description: string;
+  image: {
+    src: ImageMetadata;
+    alt: string;
+    fit?: "contain" | "cover";
+  };
+  tags: string[];
+  links: {
+    blog?: string;
+    web?: string;
+    source?: string;
+  };
+}
+
+const { label, title, description, image, tags, links } = Astro.props;
+---
+
+<article class="flex h-full flex-col overflow-hidden rounded-xl border-base border-border bg-card shadow-base-md">
+  <Image
+    src={image.src}
+    alt={image.alt}
+    width={600}
+    loading="lazy"
+    class=`aspect-video w-full shrink-0 border-b-base border-border bg-surface-1 ${image.fit === "cover" ? "object-cover" : "object-contain"}`
+  />
+  <div class="flex flex-1 flex-col p-6">
+    <p class="font-mono text-sm font-medium text-ink-muted">{label}</p>
+    <h3 class="mt-2 text-2xl font-bold text-ink">{title}</h3>
+    <p class="body-text mt-3">{description}</p>
+    <ul aria-label="Tecnologías" class="mt-5 flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <li class="rounded-md border-base border-border bg-brand/20 px-2 py-0.5 font-mono text-sm text-ink">
+          {tag}
+        </li>
+      ))}
+    </ul>
+    <div class="mt-auto flex flex-wrap items-center gap-4 pt-6">
+      {links.blog && (
+        <a
+          href={links.blog}
+          aria-label={`Ver proyecto ${title}`}
+          class="flex flex-nowrap gap-1 rounded-md border-base border-border bg-brand px-4 py-2 font-bold text-on-brand shadow-base-sm hover:shadow-base-md"
+        >
+          Ver proyecto{" "}
+          <svg width="20" height="20" aria-hidden="true" class="m-auto" viewBox="0 0 24 24">
+            <use href={`${import.meta.env.BASE_URL}icons.svg#arrow-right`}></use>
+          </svg>
+        </a>
+      )}
+      {links.web && (
+        <a
+          href={links.web}
+          target="_blank"
+          aria-label={`Visitar ${title} (se abre en una pestaña nueva)`}
+          rel="noopener noreferrer"
+          class="flex flex-nowrap gap-1 rounded-md border-base border-border bg-white px-4 py-2 font-bold text-on-brand shadow-base-sm hover:shadow-base-md"
+        >
+          Visitar{" "}
+          <svg width="20" height="20" aria-hidden="true" class="m-auto" viewBox="0 0 24 24">
+            <use href={`${import.meta.env.BASE_URL}icons.svg#arrow-up-right`}></use>
+          </svg>
+        </a>
+      )}
+      {links.source && (
+        <Link
+          href={links.source}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Código fuente de ${title} (se abre en una pestaña nueva)`}
+        >
+          Código fuente
+        </Link>
+      )}
+    </div>
+  </div>
+</article>

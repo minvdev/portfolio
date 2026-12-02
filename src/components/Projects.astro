@@ -1,3 +1,54 @@
-<section id="projects" aria-labelledby="projects-title">
-  <h2 id="projects-title">Proyectos</h2>
+---
+import ProjectCard from "@/components/ProjectCard.astro";
+import type { Props as ProjectCardProps } from "@/components/ProjectCard.astro";
+import wcartImage from "@/assets/projects/wcart_mobile(search).png";
+import csvExplorerImage from "@/assets/projects/csv-explorer_desktop.png";
+
+const projects = [
+  {
+    label: "App de cartas para restaurantes",
+    title: "Wcart",
+    description:
+      "Aplicación web de cartas digitales con búsqueda, filtros y un panel de administración para restaurantes. Aplicación web de cartas digitales con búsqueda, filtros y un panel de administración para restaurantes. Aplicación web de cartas digitales con búsqueda, filtros y un panel de administración para restaurantes. Aplicación web de cartas digitales con búsqueda, filtros y un panel de administración para restaurantes.",
+    image: {
+      src: wcartImage,
+      alt: "Vista móvil de Wcart con búsqueda y listado de restaurantes",
+    },
+    tags: ["Flask", "Python", "JavaScript", "Postgres"],
+    links: {
+      web: "https://wcart.onrender.com",
+      source: "https://github.com/minvdev/wcart",
+    },
+  },
+  {
+    label: "App para visualizar archivos CSV",
+    title: "CSV Explorer",
+    description:
+      "Aplicación web para trabajar con archivos CSV. Ofrece visualización, filtrado y cálculo sencillo para trabajar con datos privados en local sin enviar nada a la nube.",
+    image: {
+      src: csvExplorerImage,
+      alt: "Vista de CSV Explorer que visualiza una tabla de datos CSV",
+      fit: "cover",
+    },
+    tags: ["JavaScript", "React", "Tailwindcss"],
+    links: {
+      web: "https://minvdev.github.io/csv-explorer",
+      source: "https://github.com/minvdev/csv-explorer",
+    },
+  },
+] satisfies ProjectCardProps[];
+---
+
+<section id="projects" aria-labelledby="projects-title" class="border-t-base border-border py-20">
+  <div class="page-content">
+    <h2 id="projects-title" class="section-title">
+      Proyectos
+    </h2>
+    <p class="body-text mt-6">Una selección de proyectos en los que he trabajado.</p>
+    <div class="mt-8 grid auto-rows-fr grid-cols-1 gap-6 md:grid-cols-2">
+      {projects.map((project) => (
+        <ProjectCard {...project} />
+      ))}
+    </div>
+  </div>
 </section>
