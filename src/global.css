@@ -51,6 +51,7 @@
 
   /* Borders and shadows */
   --color-border: var(--color-zinc-950);
+  --color-line: var(--color-olive-300);
   --border-width-base: 2px;
   --color-shadow: var(--color-zinc-950);
   --color-shadow-inverse: var(--color-white);

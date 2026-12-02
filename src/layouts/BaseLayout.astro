@@ -1,5 +1,6 @@
 ---
 import "@/global.css";
+import Footer from "@/components/Footer.astro";
 import Navbar from "@/components/Navbar.astro";
 
 export interface Props {
@@ -20,5 +21,6 @@ const { pageTitle = "Portfolio" } = Astro.props;
   <body class="bg-background text-ink">
     <Navbar />
     <slot />
+    <Footer />
   </body>
 </html>
