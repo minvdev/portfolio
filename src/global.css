@@ -40,7 +40,7 @@
   /* Backgrounds */
   --color-background: var(--color-olive-200);
   --color-surface-1: var(--color-olive-100);
-  --color-surface-2: var(--color-olive-400);
+  --color-surface-2: var(--color-olive-300);
   --color-card: var(--color-white);
 
   /* Text and brand */
@@ -73,5 +73,5 @@
 }
 
 .body-text {
-  @apply text-lg leading-relaxed text-ink-muted;
+  @apply text-lg leading-relaxed text-balance text-ink-muted;
 }

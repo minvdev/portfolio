@@ -1,3 +1,55 @@
-<section id="about" aria-labelledby="about-title">
-  <h2 id="about-title">Sobre mí</h2>
+---
+const timeline: { title: string; dates: string; tag?: string }[] = [
+  { title: "Microblog", dates: "Feb 2025 – May 2025", tag: "Tutorial" },
+  { title: "Restauñin", dates: "Jun 2025 – Nov 2025" },
+  { title: "VisuTask · Backend API", dates: "Nov 2025 – Dic 2025", tag: "En desarrollo" },
+  { title: "VisuTask · Frontend", dates: "Ene 2026 – Abr 2026", tag: "En desarrollo" },
+  { title: "Micro TPV", dates: "Abr 2026 – May 2026", tag: "Proyecto entregado" },
+  { title: "VisuTask · Refactor frontend", dates: "Jul 2026 – Oct 2026", tag: "En desarrollo" },
+  { title: "CSV Explorer", dates: "Nov 2026 – Dic 2026", tag: "Desplegado" },
+];
+---
+
+<section
+  id="about"
+  aria-labelledby="about-title"
+  class="border-t-base border-border bg-surface-2 py-20"
+>
+  <div class="page-content">
+    <div class="grid gap-10 md:grid-cols-2 md:gap-6">
+      <div class="max-w-lg space-y-4">
+        <h2 id="about-title" class="section-title mb-6">
+          Sobre mí
+        </h2>
+        <p class="body-text">
+          Soy desarrollador de software y estudiante autodidacta. Aprendo experimentando y creando
+          proyectos, desde aplicaciones web hasta herramientas para resolver necesidades concretas.
+        </p>
+        <p class="body-text">
+          Mi recorrido comenzó con Python y continúa con el desarrollo de interfaces, servicios y
+          aplicaciones completas. Cada proyecto me ayuda a aprender y a mejorar mi forma de
+          trabajar.
+        </p>
+      </div>
+
+      <div class="rounded-xl border-base border-border bg-card p-6 shadow-base-md">
+        <h3 class="text-2xl font-bold text-ink">Mi recorrido</h3>
+        <ol class="mt-6 divide-y divide-line">
+          {timeline.map((item) => (
+            <li class="flex flex-col gap-y-1 py-4 first:pt-0 last:pb-0 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-4 md:flex-col xl:flex-row">
+              <span class="flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:flex-col md:flex-row xl:flex-col">
+                <span class="font-bold text-ink">{item.title}</span>
+                {item.tag && (
+                  <span class="rounded-full border border-line bg-surface-1/60 px-2 py-0.5 text-sm text-ink-muted shadow-sm">
+                    {item.tag}
+                  </span>
+                )}
+              </span>
+              <span class="font-mono text-sm text-ink-muted">{item.dates}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
 </section>
