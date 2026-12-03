@@ -1,3 +1,51 @@
-<section id="skills" aria-labelledby="skills-title">
-  <h2 id="skills-title">Habilidades</h2>
+---
+const skillGroups = [
+  {
+    title: "Interfaces web",
+    description:
+      "Creo interfaces que se adaptan a distintos dispositivos para que la aplicación sea cómoda de usar.",
+    skills: ["JavaScript", "TypeScript", "React", "Vite"],
+  },
+  {
+    title: "Lógica de servidor y API",
+    description:
+      "Desarrollo la parte de la aplicación que procesa la información y la pone a disposición de la interfaz.",
+    skills: ["Python", "Flask", "FastAPI"],
+  },
+  {
+    title: "Datos y calidad",
+    description:
+      "Organizo los datos y escribo pruebas para comprobar que la aplicación sigue funcionando al introducir cambios.",
+    skills: ["SQL", "Bases de datos relacionales", "Pruebas unitarias"],
+  },
+];
+---
+
+<section
+  id="skills"
+  aria-labelledby="skills-title"
+  class="border-t-base border-border bg-surface-2 py-20"
+>
+  <div class="page-content">
+    <h2 id="skills-title" class="section-title">
+      Habilidades
+    </h2>
+    <p class="body-text mt-6">Cómo aplico mis conocimientos al construir aplicaciones web.</p>
+
+    <div class="mt-8 divide-y divide-black/10 border-y border-black/10">
+      {skillGroups.map((group) => (
+        <div class="grid items-start gap-3 py-6 lg:grid-cols-3 lg:gap-6">
+          <h3 class="text-xl font-bold text-ink">{group.title}</h3>
+          <p class="body-text">{group.description}</p>
+          <ul aria-label="Tecnologías y conocimientos" class="flex flex-wrap gap-2">
+            {group.skills.map((skill) => (
+              <li class="rounded-md border-base border-border bg-surface-1 px-2 py-1 font-mono text-sm text-ink">
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
 </section>
