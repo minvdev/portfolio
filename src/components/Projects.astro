@@ -1,64 +1,6 @@
 ---
 import ProjectCard from "@/components/ProjectCard.astro";
-import type { Props as ProjectCardProps } from "@/components/ProjectCard.astro";
-import wcartImage from "@/assets/projects/wcart_mobile(search).png";
-import csvExplorerImage from "@/assets/projects/csv-explorer_desktop.png";
-
-type Project =
-  | { finished: true; props: ProjectCardProps }
-  | {
-      finished: false;
-      props: Pick<ProjectCardProps, "label" | "title" | "description">;
-    };
-
-const projects = [
-  {
-    finished: true,
-    props: {
-      label: "App de cartas para restaurantes",
-      title: "Wcart",
-      description:
-        "Aplicación web de cartas digitales con búsqueda, filtros y un panel de administración para restaurantes. Aplicación web de cartas digitales con búsqueda, filtros y un panel de administración para restaurantes. Aplicación web de cartas digitales con búsqueda, filtros y un panel de administración para restaurantes. Aplicación web de cartas digitales con búsqueda, filtros y un panel de administración para restaurantes.",
-      image: {
-        src: wcartImage,
-        alt: "Vista móvil de Wcart con búsqueda y listado de restaurantes",
-      },
-      tags: ["Flask", "Python", "JavaScript", "Postgres"],
-      links: {
-        web: "https://wcart.onrender.com",
-        source: "https://github.com/minvdev/wcart",
-      },
-    },
-  },
-  {
-    finished: true,
-    props: {
-      label: "App para visualizar archivos CSV",
-      title: "CSV Explorer",
-      description:
-        "Aplicación web para trabajar con archivos CSV. Ofrece visualización, filtrado y cálculo sencillo para trabajar con datos privados en local sin enviar nada a la nube.",
-      image: {
-        src: csvExplorerImage,
-        alt: "Vista de CSV Explorer que visualiza una tabla de datos CSV",
-        fit: "cover",
-      },
-      tags: ["JavaScript", "React", "Tailwindcss"],
-      links: {
-        web: "https://minvdev.github.io/csv-explorer",
-        source: "https://github.com/minvdev/csv-explorer",
-      },
-    },
-  },
-  {
-    finished: false,
-    props: {
-      label: "Aplicación de gestión de tareas",
-      title: "VisuTask",
-      description:
-        "Aplicación de gestión de tareas con tableros de estilo kanban, actualmente pausada.",
-    },
-  },
-] satisfies Project[];
+import { projects } from "@/data/portfolio";
 ---
 
 <section id="projects" aria-labelledby="projects-title" class="border-t-base border-border py-20">
@@ -69,21 +11,21 @@ const projects = [
     <p class="body-text mt-6">Una selección de proyectos en los que he trabajado.</p>
     <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
       {projects
-        .filter((project) => project.finished)
+        .filter((project) => project.finished === true)
         .map((project) => (
-          <ProjectCard {...project.props} />
+          <ProjectCard {...project.card} title={project.title} />
         ))}
     </div>
 
     <h2 class="mt-12 text-3xl font-bold tracking-tight">En desarrollo</h2>
     <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
       {projects
-        .filter((project) => !project.finished)
+        .filter((project) => project.finished === false)
         .map((project) => (
           <article class="unfinished-project flex h-full flex-col overflow-hidden rounded-xl border-base border-border bg-card p-6 shadow-base-md">
-            <p class="font-mono text-sm font-medium text-ink-muted">{project.props.label}</p>
-            <h3 class="mt-2 text-2xl font-bold text-ink">{project.props.title}</h3>
-            <p class="body-text mt-3">{project.props.description}</p>
+            <p class="font-mono text-sm font-medium text-ink-muted">{project.card.label}</p>
+            <h3 class="mt-2 text-2xl font-bold text-ink">{project.title}</h3>
+            <p class="body-text mt-3">{project.card.description}</p>
           </article>
         ))}
     </div>

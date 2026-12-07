@@ -1,5 +1,6 @@
 ---
 import BrandLink from "@/components/atoms/BrandLink.astro";
+import { siteLinks } from "@/data/portfolio";
 
 const links = [
   { label: "Proyectos", href: "#projects" },
@@ -8,8 +9,8 @@ const links = [
 ];
 
 const socialLinks = [
-  { label: "GitHub", href: "https://github.com/minvdev", icon: "github" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/minvdev", icon: "linkedin" },
+  { label: "GitHub", href: siteLinks.github, icon: "github" },
+  { label: "LinkedIn", href: siteLinks.linkedin, icon: "linkedin" },
 ];
 
 const year = new Date().getFullYear();
