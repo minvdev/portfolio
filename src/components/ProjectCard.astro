@@ -29,7 +29,10 @@ const { label, title, description, image, tags, links } = Astro.props;
     alt={image.alt}
     width={600}
     loading="lazy"
-    class=`aspect-video w-full shrink-0 border-b-base border-border bg-surface-1 object-top ${image.fit === "cover" ? "object-cover" : "object-contain"}`
+    class:list={[
+      "aspect-video w-full shrink-0 border-b-base border-border bg-surface-1 object-top",
+      image.fit === "cover" ? "object-cover" : "object-contain",
+    ]}
   />
   <div class="flex flex-1 flex-col p-6">
     <p class="font-mono text-sm font-medium text-ink-muted">{label}</p>
