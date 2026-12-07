@@ -67,7 +67,7 @@ const projects = [
       Proyectos
     </h2>
     <p class="body-text mt-6">Una selección de proyectos en los que he trabajado.</p>
-    <div class="mt-8 grid auto-rows-fr grid-cols-1 gap-6 md:grid-cols-2">
+    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
       {projects
         .filter((project) => project.finished)
         .map((project) => (
@@ -76,7 +76,7 @@ const projects = [
     </div>
 
     <h2 class="mt-12 text-3xl font-bold tracking-tight">En desarrollo</h2>
-    <div class="mt-8 grid auto-rows-fr grid-cols-1 gap-6 md:grid-cols-2">
+    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
       {projects
         .filter((project) => !project.finished)
         .map((project) => (
