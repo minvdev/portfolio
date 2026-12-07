@@ -1,3 +1,49 @@
-<section id="contact" aria-labelledby="contact-title">
-  <h2 id="contact-title">Contacto</h2>
+---
+const buttonClass =
+  "rounded-md border-base border-border bg-card px-4 py-2 font-bold text-ink shadow-base-sm disabled:cursor-not-allowed";
+---
+
+<section
+  id="contact"
+  aria-labelledby="contact-title"
+  class="border-t-base border-border bg-surface-2 py-20"
+>
+  <div class="page-content">
+    <div class="rounded-xl border-base border-border bg-brand p-6 text-on-brand shadow-base-md sm:p-10">
+      <p class="font-mono text-sm font-medium">Contacto</p>
+      <h2 id="contact-title" class="section-title mt-3 text-balance">
+        ¿Tienes un proyecto en mente?
+      </h2>
+      <p class="mt-4 max-w-xl text-lg leading-relaxed text-balance">
+        Si necesitas una web para tu negocio, una herramienta que te ayude en el día a día o alguien
+        con quien colaborar en un proyecto existente, cuéntame qué tienes en mente.
+      </p>
+
+      <div class="mt-6">
+        <button type="button" class:list={[buttonClass, "inline-flex items-center gap-2"]} disabled>
+          Whatsapp
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <use href={`${import.meta.env.BASE_URL}icons.svg#arrow-right`}></use>
+          </svg>
+        </button>
+      </div>
+
+      <hr class="my-6 border-t-base border-border" />
+
+      <div class="flex flex-wrap gap-4">
+        <button type="button" class:list={[buttonClass, "inline-flex items-center gap-2"]} disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <use href={`${import.meta.env.BASE_URL}icons.svg#copy`}></use>
+          </svg>
+          Copiar email
+        </button>
+        <button type="button" class:list={[buttonClass, "inline-flex items-center gap-2"]} disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <use href={`${import.meta.env.BASE_URL}icons.svg#send`}></use>
+          </svg>
+          Enviar email
+        </button>
+      </div>
+    </div>
+  </div>
 </section>
