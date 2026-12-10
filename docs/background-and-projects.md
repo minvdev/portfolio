@@ -24,14 +24,18 @@ Más adelante aprendí **JavaScript** y diseño web adaptable. Continué con **R
 
 Completé el _Flask Mega-Tutorial_ de Miguel Grinberg, basado en un libro de alrededor de 470 páginas. Es un recorrido extenso en el que se desarrolla una aplicación completa con Flask y se abordan numerosas funcionalidades y conceptos técnicos. Gracias a este trabajo adquirí una visión más clara de cómo funcionan las aplicaciones web por dentro.
 
-Este proyecto fue una base importante para mis desarrollos posteriores, especialmente para Restauñin.
+Este proyecto fue una base importante para mis desarrollos posteriores, especialmente para Wcart.
 
-### Restauñin
+### Wcart
 
 **Tipo:** proyecto propio.  
 **Tecnología principal:** Flask.
 
-Restauñin fue mi primer proyecto propio, desarrollado a partir de los conocimientos adquiridos con Microblog. Es una aplicación de cartas digitales para restaurantes que combina una experiencia de consulta para usuarios con un panel de administración.
+Wcart, inicialmente llamado Restauñin, fue mi primer proyecto propio, desarrollado a partir de los conocimientos adquiridos con Microblog. Es una aplicación de cartas digitales para restaurantes que combina una experiencia de consulta para usuarios con un panel de administración.
+
+El proyecto surgió de una idea de negocio de mi hermano: colaborar con restaurantes de la zona para mostrar sus cartas en formato digital. Al principio organizamos el trabajo mediante reuniones semanales; yo me encargaba de la programación y él aportaba ideas de negocio y diseño de la interfaz. Con el tiempo continué el desarrollo por mi cuenta hasta completarlo.
+
+Finalmente desplegué la aplicación en Render utilizando su capa gratuita, incluida una base de datos. Aunque su origen estuvo ligado a una idea de negocio y permitió experimentar con una organización de trabajo compartida, considero Wcart un proyecto personal.
 
 Entre sus funcionalidades principales se encuentran:
 
