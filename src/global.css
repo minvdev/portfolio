@@ -65,7 +65,12 @@
 }
 
 .page-content {
-  @apply mx-auto max-w-7xl px-6 sm:px-16;
+  --page-gutter: --spacing(6);
+  @apply mx-auto max-w-7xl px-(--page-gutter);
+
+  @variant sm {
+    --page-gutter: --spacing(16);
+  }
 }
 
 .section-spacing {

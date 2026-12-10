@@ -1,6 +1,9 @@
 ---
 import ProjectCard from "@/components/ProjectCard.astro";
 import { projects } from "@/data/portfolio";
+
+const projectGridClass =
+  "mt-8 grid gap-6 max-md:-mx-(--page-gutter) max-md:snap-x max-md:snap-mandatory max-md:grid-flow-col max-md:auto-cols-[calc(100%_-_--spacing(6))] max-md:overflow-x-auto max-md:scroll-px-(--page-gutter) max-md:px-(--page-gutter) max-md:pb-2 max-md:has-[>:only-child]:auto-cols-fr max-md:[&>article]:snap-center max-md:[&>article:first-child]:snap-start max-md:[&>article:last-child:not(:only-child)]:snap-end md:grid-cols-2";
 ---
 
 <section
@@ -13,16 +16,32 @@ import { projects } from "@/data/portfolio";
       Proyectos
     </h2>
     <p class="body-text mt-6">Una selección de proyectos en los que he trabajado.</p>
-    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div id="finished-projects" class:list={[projectGridClass, "motion-safe:scroll-smooth"]}>
       {projects
         .filter((project) => project.finished === true)
         .map((project) => (
           <ProjectCard {...project.card} title={project.title} />
         ))}
     </div>
+    <div id="project-navigation" class="mt-4 flex items-center justify-end gap-3 md:hidden" hidden>
+      <span
+        role="status"
+        class="font-mono font-bold text-ink tabular-nums underline decoration-brand decoration-3 underline-offset-4"
+      >
+        <span aria-hidden="true" data-project-count></span>
+        <span class="sr-only"></span>
+      </span>
+      <button
+        type="button"
+        aria-controls="finished-projects"
+        class="cursor-pointer rounded-md border-base border-border bg-card px-4 py-2 font-bold text-ink shadow-base-sm disabled:cursor-default disabled:opacity-50"
+      >
+        Siguiente proyecto
+      </button>
+    </div>
 
     <h2 class="mt-12 text-3xl font-bold tracking-tight">En desarrollo</h2>
-    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div class={projectGridClass}>
       {projects
         .filter((project) => project.finished === false)
         .map((project) => (
@@ -40,7 +59,70 @@ import { projects } from "@/data/portfolio";
   </div>
 </section>
 
+<script>
+  const carousel = document.querySelector<HTMLElement>("#finished-projects");
+  const navigation = document.querySelector<HTMLElement>("#project-navigation");
+  const nextButton = navigation?.querySelector("button");
+  const projectCount = navigation?.querySelector("[data-project-count]");
+  const projectStatus = navigation?.querySelector('[role="status"] .sr-only');
+  const cards = Array.from(carousel?.querySelectorAll(":scope > article") ?? []);
+
+  if (carousel && navigation && nextButton && projectCount && projectStatus && cards.length > 1) {
+    navigation.hidden = false;
+
+    const getCurrentIndex = () => {
+      const viewport = carousel.getBoundingClientRect();
+      const viewportCenter = viewport.left + viewport.width / 2;
+      let closestDistance = Infinity;
+      let currentIndex = 0;
+
+      cards.forEach((card, index) => {
+        const bounds = card.getBoundingClientRect();
+        const distance = Math.abs(bounds.left + bounds.width / 2 - viewportCenter);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          currentIndex = index;
+        }
+      });
+
+      return currentIndex;
+    };
+
+    const updateNavigation = () => {
+      const currentIndex = getCurrentIndex();
+      const count = `${currentIndex + 1}/${cards.length}`;
+
+      if (projectCount.textContent !== count) {
+        projectCount.textContent = count;
+        projectStatus.textContent = `Proyecto ${currentIndex + 1} de ${cards.length}`;
+      }
+
+      nextButton.disabled = currentIndex === cards.length - 1;
+    };
+
+    carousel.addEventListener("scroll", updateNavigation, { passive: true });
+    new ResizeObserver(updateNavigation).observe(carousel);
+    updateNavigation();
+
+    nextButton.addEventListener("click", () => {
+      const nextIndex = getCurrentIndex() + 1;
+      const nextCard = cards[nextIndex];
+      if (!nextCard) return;
+
+      nextCard.querySelector("h3")?.focus({ preventScroll: true });
+      nextCard.scrollIntoView({
+        block: "start",
+        inline: nextIndex === cards.length - 1 ? "end" : "center",
+      });
+    });
+  }
+</script>
+
 <style>
+  #finished-projects > :global(article) {
+    scroll-margin-top: calc(var(--border-width-base) + 24px);
+  }
+
   .unfinished-project {
     background-image: repeating-linear-gradient(
       135deg,
