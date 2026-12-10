@@ -58,7 +58,7 @@ export const projects: Project[] = [
         "Python",
         "Flask",
         "Jinja2",
-        "Javascript",
+        "JavaScript",
         "Bootstrap",
         "PostgreSQL",
         "SQLAlchemy",
