@@ -1,4 +1,6 @@
 ---
+import { contactEmail } from "@/data/portfolio";
+
 const buttonClass =
   "rounded-md border-base border-border bg-card px-4 py-2 font-bold text-ink shadow-base-sm disabled:cursor-not-allowed";
 ---
@@ -20,19 +22,80 @@ const buttonClass =
       </p>
 
       <div class="mt-6 flex flex-wrap gap-4">
-        <button type="button" class:list={[buttonClass, "inline-flex items-center gap-2"]} disabled>
-          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <button
+          id="copy-email"
+          data-email={contactEmail}
+          type="button"
+          class:list={[
+            buttonClass,
+            "group inline-flex max-w-full cursor-pointer items-center gap-2",
+          ]}
+          aria-label="Copiar email"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            class="shrink-0 group-data-copied:hidden"
+          >
             <use href={`${import.meta.env.BASE_URL}icons.svg#copy`}></use>
           </svg>
-          Copiar email
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            class="hidden shrink-0 group-data-copied:block"
+          >
+            <use href={`${import.meta.env.BASE_URL}icons.svg#check`}></use>
+          </svg>
+          <span aria-hidden="true" class="grid min-w-0 text-left wrap-anywhere">
+            <span class="col-start-1 row-start-1 group-data-copied:invisible">Copiar email</span>
+            <span class="invisible col-start-1 row-start-1 group-data-copied:visible">
+              Email copiado
+            </span>
+          </span>
         </button>
-        <button type="button" class:list={[buttonClass, "inline-flex items-center gap-2"]} disabled>
+        <a
+          href={`mailto:${contactEmail}`}
+          class:list={[buttonClass, "inline-flex cursor-pointer items-center gap-2"]}
+        >
           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
             <use href={`${import.meta.env.BASE_URL}icons.svg#send`}></use>
           </svg>
           Enviar email
-        </button>
+        </a>
       </div>
+      <p id="copy-email-status" role="status" class="sr-only"></p>
     </div>
   </div>
 </section>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>("#copy-email");
+  const status = document.querySelector<HTMLElement>("#copy-email-status");
+  let resetTimer: number | undefined;
+
+  if (btn && status) {
+    btn.addEventListener("click", async () => {
+      window.clearTimeout(resetTimer);
+      btn.removeAttribute("data-copied");
+      status.className = "sr-only";
+      try {
+        const email = btn.dataset.email;
+        if (!email) throw new Error("Missing contact email");
+        await navigator.clipboard.writeText(email);
+        btn.setAttribute("data-copied", "");
+        status.textContent = "Email copiado.";
+        resetTimer = window.setTimeout(() => {
+          btn.removeAttribute("data-copied");
+          status.textContent = "";
+        }, 2000);
+      } catch {
+        status.className = "mt-3 text-sm";
+        status.textContent = "No se ha podido copiar el email.";
+      }
+    });
+  }
+</script>

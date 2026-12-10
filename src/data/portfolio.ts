@@ -124,3 +124,5 @@ export const siteLinks = {
   github: "https://github.com/minvdev",
   linkedin: "https://www.linkedin.com/in/minvdev",
 };
+
+export const contactEmail = "mi-email@example.com";
