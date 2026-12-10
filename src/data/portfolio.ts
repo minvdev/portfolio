@@ -134,6 +134,10 @@ export const projects: Project[] = [
     },
     timeline: [{ start: "2026-11", dates: "Nov 2026 – Dic 2026", tag: "Proyecto personal" }],
   },
+  {
+    title: "Portfolio",
+    timeline: [{ start: "2026-12", dates: "Dic 2026" }],
+  },
 ];
 
 export const timeline = projects
