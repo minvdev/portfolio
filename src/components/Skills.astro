@@ -3,20 +3,20 @@ const skillGroups = [
   {
     title: "Interfaces web",
     description:
-      "Creo interfaces que se adaptan a distintos dispositivos para que la aplicación sea cómoda de usar.",
-    skills: ["JavaScript", "TypeScript", "React", "Vite"],
+      "Desarrollo interfaces web claras y adaptables, cuidando la experiencia de uso y las preferencias de cada cliente.",
+    skills: ["JavaScript", "TypeScript", "React", "Angular", "Tailwind CSS"],
   },
   {
-    title: "Lógica de servidor y API",
+    title: "Servidor y API",
     description:
-      "Desarrollo la parte de la aplicación que procesa la información y la pone a disposición de la interfaz.",
-    skills: ["Python", "Flask", "FastAPI"],
+      "Desarrollo la lógica de servidor y las API que gestionan la información y conectan los distintos componentes de una aplicación.",
+    skills: ["Python", "Flask", "FastAPI", "Uvicorn"],
   },
   {
-    title: "Datos y calidad",
+    title: "Datos y autenticación",
     description:
-      "Organizo los datos y escribo pruebas para comprobar que la aplicación sigue funcionando al introducir cambios.",
-    skills: ["SQL", "Bases de datos relacionales", "Pruebas unitarias"],
+      "Diseño y gestiono bases de datos e implemento sistemas para controlar el acceso a las aplicaciones.",
+    skills: ["PostgreSQL", "MySQL", "SQLAlchemy", "Pydantic", "Flask-Login", "JWT"],
   },
 ];
 ---
@@ -30,7 +30,7 @@ const skillGroups = [
     <h2 id="skills-title" class="section-title">
       Habilidades
     </h2>
-    <p class="body-text mt-6">Cómo aplico mis conocimientos al construir aplicaciones web.</p>
+    <p class="body-text mt-6">Tecnologías y herramientas con las que doy forma a mis proyectos.</p>
 
     <div class="mt-8 divide-y divide-black/10 border-y border-black/10">
       {skillGroups.map((group) => (

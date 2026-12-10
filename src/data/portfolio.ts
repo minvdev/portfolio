@@ -37,12 +37,16 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Microblog",
+    timeline: [{ start: "2025-02", dates: "Feb 2025 – May 2025", tag: "Tutorial" }],
+  },
+  {
     title: "Wcart",
     finished: true,
     card: {
       label: "App de cartas para restaurantes",
       description:
-        "Aplicación web de cartas digitales con búsqueda, filtros y un panel de administración para restaurantes. Aplicación web de cartas digitales con búsqueda, filtros y un panel de administración para restaurantes. Aplicación web de cartas digitales con búsqueda, filtros y un panel de administración para restaurantes. Aplicación web de cartas digitales con búsqueda, filtros y un panel de administración para restaurantes.",
+        "Aplicación web de cartas digitales con búsqueda, filtros y un panel de administración para restaurantes.",
       image: {
         src: wcartImage,
         alt: "Vista móvil de Wcart con búsqueda y listado de restaurantes",
@@ -53,7 +57,34 @@ export const projects: Project[] = [
         source: "https://github.com/minvdev/wcart",
       },
     },
-    timeline: [{ start: "2025-06", dates: "Jun 2025 – Nov 2025" }],
+    timeline: [{ start: "2025-06", dates: "Jun 2025 – Nov 2025", tag: "Proyecto personal" }],
+  },
+  {
+    title: "VisuTask",
+    finished: false,
+    card: {
+      label: "Aplicación de gestión de tareas",
+      description:
+        "Aplicación de gestión de tareas con tableros de estilo kanban, actualmente pausada.",
+    },
+    timeline: [
+      {
+        start: "2025-11",
+        dates: "Nov 2025 – Dic 2025",
+        phase: "Backend API",
+      },
+      { start: "2026-01", dates: "Ene 2026 – Abr 2026", phase: "Frontend" },
+      {
+        start: "2026-07",
+        dates: "Jul 2026 – Oct 2026",
+        phase: "Refactor frontend",
+        tag: "Pausado",
+      },
+    ],
+  },
+  {
+    title: "Micro TPV",
+    timeline: [{ start: "2026-04", dates: "Abr 2026 – May 2026", tag: "Encargo" }],
   },
   {
     title: "CSV Explorer",
@@ -73,39 +104,7 @@ export const projects: Project[] = [
         source: "https://github.com/minvdev/csv-explorer",
       },
     },
-    timeline: [{ start: "2026-11", dates: "Nov 2026 – Dic 2026", tag: "Desplegado" }],
-  },
-  {
-    title: "VisuTask",
-    finished: false,
-    card: {
-      label: "Aplicación de gestión de tareas",
-      description:
-        "Aplicación de gestión de tareas con tableros de estilo kanban, actualmente pausada.",
-    },
-    timeline: [
-      {
-        start: "2025-11",
-        dates: "Nov 2025 – Dic 2025",
-        phase: "Backend API",
-        tag: "En desarrollo",
-      },
-      { start: "2026-01", dates: "Ene 2026 – Abr 2026", phase: "Frontend", tag: "En desarrollo" },
-      {
-        start: "2026-07",
-        dates: "Jul 2026 – Oct 2026",
-        phase: "Refactor frontend",
-        tag: "En desarrollo",
-      },
-    ],
-  },
-  {
-    title: "Microblog",
-    timeline: [{ start: "2025-02", dates: "Feb 2025 – May 2025", tag: "Tutorial" }],
-  },
-  {
-    title: "Micro TPV",
-    timeline: [{ start: "2026-04", dates: "Abr 2026 – May 2026", tag: "Proyecto entregado" }],
+    timeline: [{ start: "2026-11", dates: "Nov 2026 – Dic 2026", tag: "Proyecto personal" }],
   },
 ];
 
@@ -113,7 +112,7 @@ export const timeline = projects
   .flatMap((project) =>
     (project.timeline ?? []).map((entry) => ({
       ...entry,
-      title: entry.phase ? `${project.title} · ${entry.phase}` : project.title,
+      title: entry.phase ? `${project.title} (${entry.phase})` : project.title,
     })),
   )
   .sort((a, b) => a.start.localeCompare(b.start))
@@ -125,4 +124,4 @@ export const siteLinks = {
   linkedin: "https://www.linkedin.com/in/minvdev",
 };
 
-export const contactEmail = "mi-email@example.com";
+export const contactEmail = "minvdev@gmail.com";
