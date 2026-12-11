@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Imagen social - Álvaro Martínez</title>
+    <style>
+      @font-face {
+        font-family: "DM Sans";
+        src: url("../src/assets/fonts/dm-sans-variable.ttf") format("truetype");
+        font-weight: 100 900;
+      }
+
+      @font-face {
+        font-family: "DM Mono";
+        src: url("../src/assets/fonts/dm-mono-regular.ttf") format("truetype");
+        font-weight: 400;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: oklch(14.1% 0.005 285.823);
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .social-card {
+        display: flex;
+        width: 1200px;
+        height: 630px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 48px;
+        padding: 72px 80px;
+        background-color: oklch(96.6% 0.005 106.5);
+        background-image: radial-gradient(oklch(88% 0.011 106.6) 2px, transparent 2px);
+        background-size: 32px 32px;
+      }
+
+      .content {
+        max-width: 610px;
+      }
+
+      .brand {
+        margin: 0 0 68px;
+        font-size: 27px;
+        font-weight: 700;
+      }
+
+      .brand span {
+        text-decoration: underline;
+        text-decoration-color: #ff7b00;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 6px;
+      }
+
+      .role {
+        margin: 0 0 18px;
+        font-family: "DM Mono", monospace;
+        font-size: 24px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 72px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+      }
+
+      .portrait {
+        display: block;
+        width: 350px;
+        height: 390px;
+        flex: none;
+        border: 2px solid currentColor;
+        border-radius: 6px;
+        box-shadow: 8px 8px 0 currentColor;
+        object-fit: cover;
+        object-position: top;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="social-card">
+      <div class="content">
+        <p class="brand">minvdev / <span>portfolio</span></p>
+        <p class="role">Desarrollador de software</p>
+        <h1>Hola, soy Álvaro Martínez.</h1>
+      </div>
+      <img class="portrait" src="../src/assets/portrait.jpg" alt="Retrato de Álvaro Martínez" />
+    </main>
+  </body>
+</html>
