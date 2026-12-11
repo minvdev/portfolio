@@ -151,7 +151,7 @@ export const timeline = projects
   .map((p) => ({ title: p.title, dates: p.dates, tag: p.tag }));
 
 export const siteLinks = {
-  home: "https://minvdev.github.io/portfolio",
+  home: import.meta.env.BASE_URL,
   github: "https://github.com/minvdev",
   linkedin: "https://www.linkedin.com/in/minvdev",
 };

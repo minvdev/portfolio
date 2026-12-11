@@ -9,7 +9,8 @@
     "astro": "astro",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "lint": "oxlint"
+    "lint": "oxlint",
+    "ci": "pnpm run format:check && pnpm run lint && pnpm run build"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
